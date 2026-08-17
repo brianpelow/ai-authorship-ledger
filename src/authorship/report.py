@@ -79,7 +79,10 @@ def render_markdown(
         needed = max(0, int(coverage.floor * coverage.considered) - coverage.attributed)
         lines.append("### INSUFFICIENT SIGNAL")
         lines.append("")
-        lines.append(f"Observed coverage is {coverage.fraction:.1%}, below the {coverage.floor:.0%}")
+        lines.append(
+            f"Observed coverage is {coverage.fraction:.1%}, "
+            f"below the {coverage.floor:.0%}"
+        )
         lines.append("floor. **No authorship percentage is reported.**")
         lines.append("")
         lines.append("This is not a finding about how the code was written. It is a finding")
