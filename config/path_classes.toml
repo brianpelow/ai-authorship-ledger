@@ -1,0 +1,49 @@
+# Path risk classes. First match wins, so order is significant.
+#
+# A class exists to answer one question: did AI-attributed code reach a path
+# where a human reviewer is the control? Paths not matching any class are
+# unclassified and reported separately, not silently treated as low risk.
+
+[[classes]]
+name = "keys"
+severity = "critical"
+globs = ["**/secrets/**", "**/*.pem", "**/*.key", "**/keystore/**", "**/.env*"]
+
+[[classes]]
+name = "auth"
+severity = "critical"
+globs = [
+  "**/auth/**", "**/authn/**", "**/authz/**", "**/session/**",
+  "**/*permission*", "**/*credential*", "**/login/**",
+]
+
+[[classes]]
+name = "payments"
+severity = "critical"
+globs = [
+  "**/payment*/**", "**/billing/**", "**/ledger/**", "**/settlement/**",
+  "**/transaction*/**", "**/*invoice*",
+]
+
+[[classes]]
+name = "pii"
+severity = "high"
+globs = ["**/pii/**", "**/customer*/**", "**/*personal*", "**/kyc/**", "**/identity/**"]
+
+[[classes]]
+name = "migrations"
+severity = "high"
+globs = ["**/migrations/**", "**/alembic/**", "**/*.sql", "**/schema/**"]
+
+[[classes]]
+name = "infra"
+severity = "medium"
+globs = [
+  "**/terraform/**", "**/*.tf", "**/k8s/**", "**/helm/**",
+  "**/.github/workflows/**", "**/Dockerfile*",
+]
+
+[[classes]]
+name = "tests"
+severity = "low"
+globs = ["**/tests/**", "**/test_*.py", "**/*_test.go", "**/spec/**"]

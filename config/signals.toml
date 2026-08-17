@@ -1,0 +1,52 @@
+# What marks a commit as AI-assisted, human-authored, or automated.
+#
+# Every conclusion this tool draws is derived from this file. Nothing is
+# inferred from code. If a signal is not declared here, it does not exist as
+# far as the classifier is concerned.
+#
+# Three classes, never two. The absence of an attribution signal is NOT
+# evidence of human authorship: it is absence of evidence, and it gets its own
+# bucket. Collapsing "unattributed" into "human" would let a repository with no
+# attribution practice at all report 100% human authorship.
+
+coverage_floor = 0.30
+
+# Git trailers that carry authorship attribution.
+trailer_keys = [
+  "Co-authored-by",
+  "Co-Authored-By",
+  "Assisted-by",
+  "Generated-by",
+  "AI-Assisted",
+]
+
+# Identities that indicate AI assistance. Matched case-insensitively as
+# substrings against the trailer value and the commit author field.
+[agent_identities]
+claude = ["claude", "anthropic.com", "noreply@anthropic.com"]
+copilot = ["copilot", "github-copilot"]
+cursor = ["cursor.com", "cursor-agent"]
+codex = ["openai.com", "chatgpt"]
+devin = ["devin-ai", "cognition-labs"]
+aider = ["aider"]
+
+# Automation that is not AI authorship: scheduled jobs, dependency bots, and
+# release tooling. These commits are excluded from the coverage denominator
+# entirely. They are neither AI-authored nor human-authored in the sense this
+# tool measures, and including them would swamp the coverage figure in any
+# repository that runs a nightly agent.
+[bot_authors]
+patterns = [
+  "dependabot",
+  "renovate",
+  "github-actions[bot]",
+  "actions@github.com",
+  "noreply@github.com",
+  "semantic-release",
+  "pre-commit-ci",
+]
+message_prefixes = [
+  "chore(agent):",
+  "chore(deps):",
+  "chore(release):",
+]
