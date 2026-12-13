@@ -13,7 +13,7 @@ scan seals those rules into a hash-chained record.
 
 ## The finding
 
-Run against the 44 repositories of this portfolio:
+Run against the 44 repositories of this portfolio in August 2026:
 
 | Measure | Result |
 |---------|--------|
@@ -75,7 +75,18 @@ would have buried the real measurement under robot traffic.
 
 The fix is small, and stating it is part of the finding.
 
-Configure git to record assistance on every commit:
+Record assistance as a trailer on every commit a model helped write, and name
+the exact model, not just the tool:
+
+```
+Assisted-by: Claude (claude-opus-5-5)
+```
+
+The model identifier matters for the same reason it matters in a decision
+record: "Claude" or "Copilot" names a product that changes underneath you, and a
+replay or an audit needs the version that actually wrote the change.
+
+To make it the default, use a commit template:
 
 ```bash
 git config --local commit.template .gitmessage
@@ -84,12 +95,19 @@ printf '\n\nAssisted-by: \n' > .gitmessage
 
 Or enforce it in a `commit-msg` hook, or adopt a tool that emits the trailer
 automatically. Claude Code writes `Co-authored-by:` when configured to; GitHub
-Copilot and Cursor can be wired similarly. The trailer keys and agent identities
+Copilot and Cursor can be wired similarly.
+
+**This portfolio adopted it on December 13, 2026.** Every commit made with
+model assistance since then carries `Assisted-by:` with the model version. A
+test checks that the shipped `config/signals.toml` classifies that trailer as
+AI-attributed, so the practice and the tool cannot drift apart. Rerun the scan
+to see coverage from that date forward; the August figure above stands for the
+history before it. The trailer keys and agent identities
 this tool recognizes are declared in `config/signals.toml` and are meant to be
 edited.
 
 **One caveat, stated plainly.** Adopting trailers today fixes coverage from
-today forward. The 398 commits already written stay permanently unattributable:
+today forward. The 398 commits written before then stay permanently unattributable:
 the information was never recorded and cannot be reconstructed. Provenance is
 not retroactive, which is the strongest argument for starting now.
 

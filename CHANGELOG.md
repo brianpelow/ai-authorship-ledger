@@ -2,6 +2,19 @@
 
 All notable changes to this project are documented here.
 
+## [Unreleased]
+
+### Changed
+
+- "Closing the gap" recommends naming the exact model in the trailer
+  (`Assisted-by: Claude (claude-opus-5-5)`) and records that this portfolio
+  adopted the practice on December 13, 2026. The August finding is dated.
+
+### Added
+
+- A test that the shipped `config/signals.toml` classifies the portfolio's
+  trailer as AI-attributed.
+
 ## [0.1.0] - 2026-08-17
 
 ### Added

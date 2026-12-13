@@ -101,3 +101,15 @@ def test_all_automated_yields_no_denominator():
     cov, _ = coverage(commits, SIGNALS)
     assert cov.considered == 0
     assert cov.sufficient is False
+
+
+def test_portfolio_trailer_is_recognized_by_the_shipped_config():
+    """The trailer this portfolio adopted in December 2026, against config/signals.toml."""
+    from pathlib import Path
+
+    from authorship.config import load_signals
+
+    shipped = load_signals(Path(__file__).resolve().parent.parent / "config" / "signals.toml")
+    c = classify(rec(trailers="Assisted-by: Claude (claude-opus-5-5)"), shipped)
+    assert c.attribution is Attribution.AI
+    assert c.agent == "claude"
