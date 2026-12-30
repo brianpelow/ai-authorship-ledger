@@ -28,9 +28,13 @@ from pathlib import Path
 _REC = "\x1e"
 _FLD = "\x1f"
 
-_FORMAT = _REC.join([]) or (
+# Trailers are joined with this instead of a newline: the header must stay on one
+# line, or every trailer after the first is read as part of the file list and lost.
+_TRL = "\x1d"
+
+_FORMAT = (
     _REC + "%H" + _FLD + "%an" + _FLD + "%ae" + _FLD + "%cn" + _FLD + "%ce"
-    + _FLD + "%aI" + _FLD + "%P" + _FLD + "%s" + _FLD + "%(trailers:only,unfold)"
+    + _FLD + "%aI" + _FLD + "%P" + _FLD + "%s" + _FLD + "%(trailers:only,unfold,separator=%x1d)"
 )
 
 _RENAME_BRACE = re.compile(r"^(.*)\{(.*) => (.*)\}(.*)$")
@@ -133,7 +137,7 @@ def parse_log(output: str) -> tuple[CommitRecord, ...]:
                 committer_email=ce,
                 authored_at=aiso,
                 subject=subject,
-                trailers=trailers.strip(),
+                trailers=trailers.replace(_TRL, "\n").strip(),
                 is_merge=len(parents.split()) > 1,
                 files=tuple(files),
             )

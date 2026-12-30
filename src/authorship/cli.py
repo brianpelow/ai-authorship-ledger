@@ -113,6 +113,10 @@ def cmd_scan(args) -> int:
     print(f"  wrote {out / 'AUTHORSHIP.md'}")
     print(f"  ledger record appended to {args.ledger}")
 
+    if args.fail_on == "critical-unreviewed" and args.offline:
+        print("error: --fail-on critical-unreviewed needs review lookups, and --offline "
+              "skips them; the gate cannot be evaluated", file=sys.stderr)
+        return 2
     if args.fail_on == "critical-unreviewed":
         bad = critical_unreviewed(exposures)
         if bad:
