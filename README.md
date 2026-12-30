@@ -126,7 +126,9 @@ that fails on "cannot tell" teaches engineers to bypass it, and a false positive
 costs a gating control its authority faster than a missed finding costs it
 coverage.
 
-`--offline` skips all review lookups. Review state is resolved only for commits
+`--offline` skips all review lookups. It cannot be combined with `--fail-on
+critical-unreviewed`: with no lookups there is nothing to gate on, so the scan
+exits 2 instead of passing. Review state is resolved only for commits
 already classified `ai_attributed`, so API cost is proportional to the finding
 rather than to the corpus. This bounds the claim: the reported review rate is
 the review rate **of AI-attributed commits**, not of the repository.

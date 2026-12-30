@@ -11,3 +11,5 @@ build/
 out/
 *.local.toml
 authorship-ledger.jsonl
+.env
+.env.*

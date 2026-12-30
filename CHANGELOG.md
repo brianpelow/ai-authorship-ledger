@@ -2,6 +2,17 @@
 
 All notable changes to this project are documented here.
 
+## 2026-12-30
+
+### Fixed
+- **Only the first trailer of a commit was read.** A commit signed off by a person and co-authored by an agent was counted as human. Earlier ledger records understate AI-attributed commits for that reason.
+- `--offline` with `--fail-on critical-unreviewed` passed without checking anything. It is now an error.
+- Review state uses the merged pull request, and an approval by the pull request's own author never counts.
+
+### Security
+- GitHub Actions are pinned to commit hashes, and workflows run with read-only tokens unless a job needs more.
+- The dependency lock file is committed, checked in CI and refreshed.
+
 ## [Unreleased]
 
 ### Changed

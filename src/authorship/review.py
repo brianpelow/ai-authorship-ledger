@@ -75,8 +75,15 @@ def resolve(
             detail="no pull request association; direct push or outside API window",
         )
 
-    pr = pulls[0]
+    # A commit can sit on several pull requests. The merged one is the one that
+    # put it on the branch.
+    pr = next((p for p in pulls if p.get("merged_at")), pulls[0])
     number = pr.get("number")
+    own_logins = {
+        login.lower()
+        for login in (author_login, ((pr.get("user") or {}).get("login")))
+        if login
+    }
 
     try:
         reviews = client.get(f"/repos/{owner}/{repo}/pulls/{number}/reviews")
@@ -93,7 +100,7 @@ def resolve(
         login = ((r.get("user") or {}).get("login") or "").strip()
         if not login:
             continue
-        if author_login and login.lower() == author_login.lower():
+        if login.lower() in own_logins:
             continue
         if _is_agent_or_bot(login, signals):
             continue
